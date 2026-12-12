@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JMB MEDIA — Live TV Guide</title>
-<meta name="description" content="Browse public live television channels by name, category, language and broadcast region. Play supported streams directly in JMB TV.">
+<meta name="description" content="Explore Kerala favourites, Indian public-service channels and thousands of public live TV listings by name, category, language and region on JMB TV.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b1222">
 <link rel="preconnect" href="https://iptv-org.github.io" crossorigin>
@@ -143,12 +143,18 @@
 
 <link rel="stylesheet" href="jmb-tv-only.css?v=8">
 <link rel="stylesheet" href="jmb-tv-experience.css?v=5"><link rel="stylesheet" href="channel-directory.css?v=1"><link rel="stylesheet" href="/assets/css/brand-intro.css?v=3">
-<link rel="stylesheet" href="flow-state.css?v=2"><link rel="stylesheet" href="visual-finish.css?v=2"><link rel="stylesheet" href="signature-refinement.css?v=3">
+<link rel="stylesheet" href="flow-state.css?v=2"><link rel="stylesheet" href="visual-finish.css?v=3"><link rel="stylesheet" href="signature-refinement.css?v=3">
 <link rel="stylesheet" href="/assets/css/redesign.css?v=1">
 <link rel="stylesheet" href="/assets/css/quality.css?v=1">
 <link rel="stylesheet" href="directory-finish.css?v=2">
 </head>
 <body>
+<div class="jmb-cinema-bg" aria-hidden="true">
+  <span class="jmb-cinema-orb jmb-cinema-orb--blue"></span>
+  <span class="jmb-cinema-orb jmb-cinema-orb--teal"></span>
+  <span class="jmb-cinema-orb jmb-cinema-orb--violet"></span>
+  <span class="jmb-cinema-sweep"></span>
+</div>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <h1 class="sr-only">JMB TV – Watch public live TV channels</h1>
 <div id="progress"></div>
@@ -519,7 +525,42 @@ const LOCAL_BROADCASTS = [
  {id:"flowers",name:"Flowers TV",mark:"F",kind:"ENTERTAINMENT",desc:"Malayalam shows, serials and reality programmes.",aliases:["flowers tv","flowers"],url:"https://www.flowerstv.in/",color:"#ef8bb2"},
  {id:"mazhavil",name:"Mazhavil Manorama",mark:"MM",kind:"ENTERTAINMENT",desc:"Malayalam fiction, reality shows and entertainment.",aliases:["mazhavil manorama","mazhavil"],url:"https://www.mazhavilmanorama.com/",color:"#80b6f1"},
  {id:"zee-keralam",name:"Zee Keralam",mark:"Z",kind:"ENTERTAINMENT",desc:"Malayalam entertainment on Zee's live-TV service.",aliases:["zee keralam"],url:"https://www.zee5.com/live-tv/lang/malayalam-channels",color:"#e4a1ef"},
- {id:"victers",name:"KITE VICTERS",mark:"V",kind:"EDUCATION",desc:"Kerala's educational TV and learning resources.",aliases:["victers","kite victers","victors"],url:"https://victers.kite.kerala.gov.in/",color:"#79c6a5"}
+ {id:"victers",name:"KITE VICTERS",mark:"V",kind:"EDUCATION",desc:"Kerala's educational TV and learning resources.",aliases:["victers","kite victers","victors"],url:"https://victers.kite.kerala.gov.in/",color:"#79c6a5"},
+ {id:"jeevan",name:"Jeevan TV",mark:"J",kind:"ENTERTAINMENT",desc:"Malayalam family television, news and programmes.",aliases:["jeevan tv","jeevan"],url:"https://jeevan.tv/",category:"Entertainment",language:"Malayalam",color:"#8ab7f7"},
+ {id:"shekinah",name:"Shekinah TV",mark:"S",kind:"NEWS · LIVE",desc:"Malayalam news and faith-focused programmes.",aliases:["shekinah","shekinah tv","shekinah news"],url:"https://www.shekinahnews.tv/",category:"News",language:"Malayalam",color:"#e7a0b2"},
+ {id:"news-malayalam",name:"News Malayalam 24x7",mark:"NM",kind:"NEWS",desc:"Malayalam news coverage and current affairs.",aliases:["news malayalam 24x7","news malayalam"],url:"https://www.newsmalayalam.com/",category:"News",language:"Malayalam",color:"#f18b79"},
+ {id:"goodness",name:"Goodness TV",mark:"G",kind:"SPIRITUAL",desc:"Malayalam devotional and inspirational television.",aliases:["goodness","goodness tv"],url:"https://www.goodnesstv.in/",category:"Entertainment",language:"Malayalam",color:"#83d3b5"},
+ {id:"harvest",name:"Harvest TV 24x7",mark:"H",kind:"NEWS · LIVE",desc:"Malayalam news and programmes from Harvest TV.",aliases:["harvest tv","harvest tv 24x7","harvest"],url:"https://harvesttv.in/live-tv/",category:"News",language:"Malayalam",color:"#d3a66f"},
+ {id:"powervision",name:"PowerVision TV",mark:"PV",kind:"SPIRITUAL · LIVE",desc:"Malayalam television and live programmes.",aliases:["powervision","powervision tv"],url:"https://www.powervisiontv.com/tvlive",category:"Entertainment",language:"Malayalam",color:"#9c9df0"},
+ {id:"shalom",name:"Shalom TV",mark:"SH",kind:"SPIRITUAL · LIVE",desc:"Official Shalom TV live-streaming channel.",aliases:["shalom tv","shalom television","shalom"],url:"https://www.youtube.com/@shalomtelevisionlivestream",category:"Entertainment",language:"Malayalam",color:"#e6a4c5"},
+ {id:"dd-national",name:"DD National",mark:"DD",kind:"PUBLIC SERVICE",desc:"Doordarshan's national television service.",aliases:["dd national","doordarshan national"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#8ea9ef"},
+ {id:"dd-news",name:"DD News",mark:"DN",kind:"NEWS · LIVE",desc:"India's public-service television news channel.",aliases:["dd news","doordarshan news"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"News",languages:["Hindi","English"],color:"#7cb8e8"},
+ {id:"dd-sports",name:"DD Sports",mark:"DS",kind:"SPORTS",desc:"Doordarshan's public sports channel.",aliases:["dd sports","doordarshan sports"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Sports",languages:["Hindi","English"],color:"#8bca9f"},
+ {id:"dd-bharati",name:"DD Bharati",mark:"DB",kind:"PUBLIC SERVICE",desc:"Culture, arts and educational programming.",aliases:["dd bharati"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#d2a5ed"},
+ {id:"dd-kisan",name:"DD Kisan",mark:"DK",kind:"EDUCATION",desc:"Agriculture and rural-development programming.",aliases:["dd kisan"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Education",language:"Hindi",color:"#91ce9d"},
+ {id:"dd-urdu",name:"DD Urdu",mark:"DU",kind:"PUBLIC SERVICE",desc:"Doordarshan's Urdu-language service.",aliases:["dd urdu"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Urdu",color:"#9bc5dc"},
+ {id:"dd-india",name:"DD India",mark:"DI",kind:"INTERNATIONAL",desc:"Doordarshan's international television service.",aliases:["dd india"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"News",language:"English",color:"#88b8ef"},
+ {id:"dd-tamil",name:"DD Tamil",mark:"DT",kind:"REGIONAL",desc:"Doordarshan's Tamil regional channel.",aliases:["dd tamil","dd podhigai"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Tamil",color:"#e1a06e"},
+ {id:"dd-bangla",name:"DD Bangla",mark:"DB",kind:"REGIONAL",desc:"Doordarshan's Bengali regional channel.",aliases:["dd bangla"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Bengali",color:"#d68fb4"},
+ {id:"dd-arunprabha",name:"DD Arunprabha",mark:"DA",kind:"REGIONAL",desc:"Doordarshan's North-East regional service.",aliases:["dd arunprabha"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"English",color:"#83c5c2"},
+ {id:"dd-tripura",name:"DD Tripura",mark:"DTr",kind:"REGIONAL",desc:"Doordarshan's Tripura regional service.",aliases:["dd tripura"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Bengali",color:"#d4a079"},
+ {id:"dd-saptagiri",name:"DD Saptagiri",mark:"D7",kind:"REGIONAL",desc:"Doordarshan's Telugu regional service.",aliases:["dd saptagiri"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Telugu",color:"#8eaff1"},
+ {id:"dd-chandana",name:"DD Chandana",mark:"DC",kind:"REGIONAL",desc:"Doordarshan's Kannada regional service.",aliases:["dd chandana"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Kannada",color:"#d2a0ec"},
+ {id:"dd-sahyadri",name:"DD Sahyadri",mark:"DS",kind:"REGIONAL",desc:"Doordarshan's Marathi regional service.",aliases:["dd sahyadri"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Marathi",color:"#8dbf9e"},
+ {id:"dd-girnar",name:"DD Girnar",mark:"DG",kind:"REGIONAL",desc:"Doordarshan's Gujarati regional service.",aliases:["dd girnar"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Gujarati",color:"#e1ad78"},
+ {id:"dd-uttarakhand",name:"DD Uttarakhand",mark:"DU",kind:"REGIONAL",desc:"Doordarshan's Uttarakhand regional service.",aliases:["dd uttarakhand"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#9ac4ae"},
+ {id:"dd-himachal",name:"DD Himachal Pradesh",mark:"DH",kind:"REGIONAL",desc:"Doordarshan's Himachal Pradesh regional service.",aliases:["dd himachal pradesh","dd himachal"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#8aa9e4"},
+ {id:"dd-kashir",name:"DD Kashir",mark:"DK",kind:"REGIONAL",desc:"Doordarshan's Jammu and Kashmir regional service.",aliases:["dd kashir","dd kashmir"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Urdu",color:"#c19de7"},
+ {id:"dd-assam",name:"DD Assam",mark:"DA",kind:"REGIONAL",desc:"Doordarshan's Assamese regional service.",aliases:["dd assam"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Assamese",color:"#90c6c1"},
+ {id:"dd-punjabi",name:"DD Punjabi",mark:"DP",kind:"REGIONAL",desc:"Doordarshan's Punjabi regional service.",aliases:["dd punjabi"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Punjabi",color:"#e0a276"},
+ {id:"dd-rajasthan",name:"DD Rajasthan",mark:"DR",kind:"REGIONAL",desc:"Doordarshan's Rajasthan regional service.",aliases:["dd rajasthan"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#88addf"},
+ {id:"dd-jharkhand",name:"DD Jharkhand",mark:"DJ",kind:"REGIONAL",desc:"Doordarshan's Jharkhand regional service.",aliases:["dd jharkhand"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#b2a0e2"},
+ {id:"dd-madhya-pradesh",name:"DD Madhya Pradesh",mark:"DM",kind:"REGIONAL",desc:"Doordarshan's Madhya Pradesh regional service.",aliases:["dd madhya pradesh"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#8fc3ad"},
+ {id:"dd-uttar-pradesh",name:"DD Uttar Pradesh",mark:"DU",kind:"REGIONAL",desc:"Doordarshan's Uttar Pradesh regional service.",aliases:["dd uttar pradesh"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#d39b82"},
+ {id:"dd-bihar",name:"DD Bihar",mark:"DB",kind:"REGIONAL",desc:"Doordarshan's Bihar regional service.",aliases:["dd bihar"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#8faee8"},
+ {id:"dd-yadagiri",name:"DD Yadagiri",mark:"DY",kind:"REGIONAL",desc:"Doordarshan's Telugu regional service for Telangana.",aliases:["dd yadagiri"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Telugu",color:"#d7a1b9"},
+ {id:"dd-chhattisgarh",name:"DD Chhattisgarh",mark:"DC",kind:"REGIONAL",desc:"Doordarshan's Chhattisgarh regional service.",aliases:["dd chhattisgarh"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Hindi",color:"#9bb9d9"},
+ {id:"dd-odisha",name:"DD Odisha",mark:"DO",kind:"REGIONAL",desc:"Doordarshan's Odia regional service.",aliases:["dd odisha","dd oriya"],url:"https://prasarbharati.gov.in/en/live-tv/",category:"Entertainment",language:"Odia",color:"#d9a173"}
 ];
 const localName = value => normaliseSearch(value);
 function localHasListing(item) {
@@ -537,10 +578,11 @@ function localHasListing(item) {
  });
 }
 function localCardItem(item) {
- const group=item.kind.includes("NEWS")?"News":item.kind==="EDUCATION"?"Education":"Entertainment";
+ const group=item.category || (item.kind.includes("NEWS")?"News":item.kind==="EDUCATION"?"Education":"Entertainment");
+ const languages=Array.isArray(item.languages)?item.languages:[item.language || "Malayalam"];
  return {
   id:"local-"+item.id, url:item.url, name:item.name, tvg:item.aliases[0], logo:"",
-  cats:[group], langs:["Malayalam"], areas:["India"],
+  cats:[group], langs:languages, areas:[item.area || "India"],
   officialOnly:true, officialUrl:item.url, officialKind:item.kind,
   officialMark:item.mark, officialColor:item.color, officialDescription:item.desc
  };
@@ -1505,11 +1547,12 @@ function applyFilter() {
     if (localHasListing(item)) return false;
     if (favOnly && !fav.has(item.url)) return false;
     const haystack = normaliseSearch([item.name,item.kind,item.desc,...item.aliases].join(" "));
-    const group = item.kind.includes("NEWS") ? "News" : item.kind === "EDUCATION" ? "Education" : "Entertainment";
+    const group = item.category || (item.kind.includes("NEWS") ? "News" : item.kind === "EDUCATION" ? "Education" : "Entertainment");
+    const itemLanguages = Array.isArray(item.languages) ? item.languages : [item.language || "Malayalam"];
     return (!channelSearch || haystack.includes(channelSearch)) &&
       (!cat || normaliseSearch(group) === normaliseSearch(cat)) &&
-      (!lang || normaliseSearch(lang).includes("malayalam")) &&
-      (!area || normaliseSearch(area) === "india");
+      (!lang || itemLanguages.some(value => normaliseSearch(value) === normaliseSearch(lang))) &&
+      (!area || normaliseSearch(area) === normaliseSearch(item.area || "India"));
   }).map(localCardItem);
   filtered = directoryMatches.concat(officialMatches);
   // Keep the Kerala favourites near the top of the general directory too.
@@ -1533,7 +1576,42 @@ function applyFilter() {
     ["kaumudy tv"],
     ["dd malayalam"],
     ["zee keralam"],
-    ["victers","kite victers"]
+    ["victers","kite victers"],
+    ["jeevan tv","jeevan"],
+    ["shekinah tv","shekinah"],
+    ["news malayalam 24x7","news malayalam"],
+    ["goodness tv","goodness"],
+    ["harvest tv 24x7","harvest tv","harvest"],
+    ["powervision tv","powervision"],
+    ["shalom tv","shalom"],
+    ["dd national"],
+    ["dd news","doordarshan news"],
+    ["dd sports"],
+    ["dd bharati"],
+    ["dd kisan"],
+    ["dd urdu"],
+    ["dd india"],
+    ["dd tamil","dd podhigai"],
+    ["dd bangla"],
+    ["dd arunprabha"],
+    ["dd tripura"],
+    ["dd saptagiri"],
+    ["dd chandana"],
+    ["dd sahyadri"],
+    ["dd girnar"],
+    ["dd uttarakhand"],
+    ["dd himachal pradesh","dd himachal"],
+    ["dd kashir","dd kashmir"],
+    ["dd assam"],
+    ["dd punjabi"],
+    ["dd rajasthan"],
+    ["dd jharkhand"],
+    ["dd madhya pradesh"],
+    ["dd uttar pradesh"],
+    ["dd bihar"],
+    ["dd yadagiri"],
+    ["dd chhattisgarh"],
+    ["dd odisha","dd oriya"]
   ];
   const priority = channel => {
     const name = normaliseSearch([channel.name, channel.tvg].join(" "));
