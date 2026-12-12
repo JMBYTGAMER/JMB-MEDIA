@@ -297,3 +297,63 @@ main.tv-main{
 @media(prefers-reduced-motion:reduce){
   .jmb-proxy-secondary,.jmb-proxy-primary,.jmb-proxy-close{transition:none!important}
 }
+
+
+/* JMB TV — lightweight cinematic motion background (CSS, no large video download). */
+.jmb-cinema-bg{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  contain:strict;isolation:isolate;
+  background:linear-gradient(145deg,rgba(7,12,23,.24),rgba(7,12,23,.04) 48%,rgba(7,12,23,.2));
+}
+.jmb-cinema-orb{
+  position:absolute;display:block;width:clamp(260px,43vw,680px);aspect-ratio:1;
+  border-radius:50%;filter:blur(clamp(48px,7vw,100px));opacity:.27;
+  transform:translate3d(0,0,0);will-change:transform;
+  animation:jmbCinemaFloat 26s ease-in-out infinite alternate;
+}
+.jmb-cinema-orb--blue{
+  top:-22%;left:-14%;
+  background:radial-gradient(circle,rgba(65,116,255,.8) 0,rgba(65,116,255,.23) 42%,transparent 70%);
+}
+.jmb-cinema-orb--teal{
+  top:18%;right:-18%;width:clamp(300px,47vw,740px);
+  background:radial-gradient(circle,rgba(48,220,201,.7) 0,rgba(48,220,201,.18) 42%,transparent 70%);
+  animation-duration:32s;animation-delay:-9s;
+}
+.jmb-cinema-orb--violet{
+  bottom:-38%;left:24%;width:clamp(280px,40vw,620px);
+  background:radial-gradient(circle,rgba(137,95,255,.64) 0,rgba(137,95,255,.17) 42%,transparent 70%);
+  animation-duration:36s;animation-delay:-17s;
+}
+.jmb-cinema-sweep{
+  position:absolute;inset:-45% -60%;display:block;
+  background:linear-gradient(108deg,transparent 39%,rgba(255,255,255,.012) 46%,rgba(107,226,224,.055) 50%,rgba(120,153,255,.035) 53%,transparent 61%);
+  transform:translate3d(-12%,0,0) rotate(-9deg);
+  animation:jmbCinemaSweep 28s ease-in-out infinite alternate;
+  will-change:transform;
+}
+main.tv-main,.tv-footer{position:relative;z-index:1}
+body>header.tv-topbar{z-index:35!important}
+#tvTopBtn{z-index:4}
+@keyframes jmbCinemaFloat{
+  0%{transform:translate3d(-3%,-2%,0) scale(.92)}
+  50%{transform:translate3d(4%,5%,0) scale(1.06)}
+  100%{transform:translate3d(-1%,8%,0) scale(1.12)}
+}
+@keyframes jmbCinemaSweep{
+  0%{transform:translate3d(-18%,0,0) rotate(-9deg)}
+  100%{transform:translate3d(18%,3%,0) rotate(-9deg)}
+}
+html.light .jmb-cinema-bg{background:linear-gradient(145deg,rgba(245,249,255,.22),rgba(255,255,255,.02) 48%,rgba(245,249,255,.2))}
+html.light .jmb-cinema-orb{opacity:.15}
+html.light .jmb-cinema-sweep{opacity:.45}
+@media(max-width:680px){
+  .jmb-cinema-orb{filter:blur(58px);opacity:.2}
+  .jmb-cinema-sweep{opacity:.6}
+}
+@media(prefers-reduced-motion:reduce){
+  .jmb-cinema-orb,.jmb-cinema-sweep{animation:none!important;will-change:auto}
+  .jmb-cinema-orb--blue{transform:translate3d(0,0,0)}
+  .jmb-cinema-orb--teal{transform:translate3d(0,0,0)}
+  .jmb-cinema-orb--violet{transform:translate3d(0,0,0)}
+}
