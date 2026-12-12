@@ -105,3 +105,36 @@
   #keralaFeatured .kf-grid{grid-template-columns:minmax(0,1fr)!important}
   #keralaFeatured .kf-card{min-height:0}
 }
+
+
+/* JMB TV — smooth, low-distraction aurora backdrop */
+body{
+  background-color:var(--tv-bg,#080d18)!important;
+  background-image:
+    radial-gradient(ellipse at 12% 12%,rgba(65,218,199,.105),transparent 34%),
+    radial-gradient(ellipse at 88% 22%,rgba(128,105,255,.14),transparent 39%),
+    radial-gradient(ellipse at 52% 100%,rgba(255,113,128,.075),transparent 43%),
+    radial-gradient(ellipse at 50% 48%,rgba(52,118,175,.055),transparent 58%)!important;
+  background-size:180% 180%!important;
+  background-position:0% 0%!important;
+  background-attachment:fixed!important;
+  animation:jmbTvAuroraDrift 36s ease-in-out infinite alternate;
+}
+html.light body{
+  background-color:var(--tv-bg,#f4f6fb)!important;
+  background-image:
+    radial-gradient(ellipse at 12% 12%,rgba(34,181,168,.085),transparent 34%),
+    radial-gradient(ellipse at 88% 22%,rgba(124,108,228,.08),transparent 39%),
+    radial-gradient(ellipse at 52% 100%,rgba(239,126,137,.05),transparent 43%)!important;
+}
+@keyframes jmbTvAuroraDrift{
+  0%{background-position:0% 0%!important}
+  50%{background-position:65% 35%!important}
+  100%{background-position:100% 85%!important}
+}
+@media(max-width:700px){
+  body{background-attachment:scroll!important;background-size:220% 220%!important;animation-duration:44s}
+}
+@media(prefers-reduced-motion:reduce){
+  body{animation:none!important;background-position:50% 50%!important}
+}
