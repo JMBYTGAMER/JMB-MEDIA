@@ -409,8 +409,8 @@ const PLAYLIST = 'https://iptv-org.github.io/iptv/index.m3u';
 const CATEGORY_PLAYLIST = 'https://iptv-org.github.io/iptv/index.category.m3u';
 const AREA_PLAYLIST = 'https://iptv-org.github.io/iptv/index.country.m3u';
 const FREE_TV_PLAYLIST = 'https://raw.githubusercontent.com/freecasthub/public-iptv/main/playlist.m3u';
-// JMB-managed Cloudflare Worker shared with the JB TV demo. Direct streams are always tried first.
-const PROXY = 'https://jb-proxy.johanbiju15.workers.dev/?url=';
+// Official JMB MEDIA Cloudflare Worker. Direct streams are always tried first.
+const PROXY = 'https://jmb-media-proxy.jobinmathewbiju.workers.dev/?url=';
 const LANG_PLAYLIST = 'https://iptv-org.github.io/iptv/index.language.m3u';
 const PAGE = 72;
 const BASE_TITLE = document.title;
@@ -825,7 +825,7 @@ async function inspectProxyWorker(worker, force = false) {
   try {
     const response = await fetch(worker.ping, { cache: 'no-store', signal: controller.signal });
     const body = (await response.text()).trim();
-    const ok = response.ok && body === 'jb-proxy-ok';
+    const ok = response.ok && body === 'JMB-PROXY-OK';
     result = ok
       ? { ok: true, status: response.status, message: '' }
       : {
@@ -927,8 +927,8 @@ async function testProxyWorker(worker) {
   try {
     const ping = await fetch(worker.ping, { cache: 'no-store', signal: controller.signal });
     const body = (await ping.text()).trim();
-    if (!ping.ok || body !== 'jb-proxy-ok') {
-      return { ok: false, message: 'JMB Worker health check failed (' + ping.status + '). The Worker may be offline or its allowed origin may need updating.' };
+    if (!ping.ok || body !== 'JMB-PROXY-OK') {
+      return { ok: false, message: 'JMB PROXY health check failed (' + ping.status + '). The Worker may be offline or its allowed origin may need updating.' };
     }
     const sample = await fetch(worker.wrap('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'), { cache: 'no-store', signal: controller.signal });
     const playlist = await sample.text();
@@ -938,7 +938,7 @@ async function testProxyWorker(worker) {
     if (!playlist.includes(worker.prefix)) {
       return { ok: false, message: 'JMB Worker is online, but playlist rewriting is missing. Update it with cors-proxy-worker.js.' };
     }
-    return { ok: true, message: 'JMB proxy READY — Worker health and HLS playlist tests passed.' };
+    return { ok: true, message: 'JMB PROXY READY — Worker health and HLS playlist tests passed.' };
   } catch (e) {
     return { ok: false, message: 'Your browser could not read a response from the JMB Worker. This is commonly caused by an older Worker version missing https://media.jmbhost.qzz.io in ALLOWED, or by a Worker/network outage. Deploy the current cors-proxy-worker.js, then test again.' };
   } finally {
