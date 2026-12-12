@@ -1,13 +1,13 @@
 // JMB MEDIA – hardened media proxy for Cloudflare Workers.
 // Deploy: dash.cloudflare.com → Workers & Pages → your worker → Edit code → paste this → Deploy.
-// In index.html:  const PROXY = 'https://jb-proxy.johanbiju15.workers.dev/?url=';
+// JMB PROXY endpoint: https://jmb-media-proxy.jobinmathewbiju.workers.dev/?url=
 //
 // Protections: only your site (exact origin) may use it · GET/HEAD only · blocks private, local and
 // metadata addresses (also after redirects) · blocks risky ports and URLs with passwords · only passes
 // video / audio / playlist data (HTML, JSON, scripts … are refused) · size and time limits · per-visitor
 // rate limit (best effort) · strips cookies and unknown headers · no logging or storage.
 
-const ALLOWED = ['https://media.jmbhost.qzz.io', 'https://tv.jbhub.ryzn.pro']; // exact origins allowed to use this proxy. Empty list = nobody.
+const ALLOWED = ['https://media.jmbhost.qzz.io']; // exact origins allowed to use this proxy. Empty list = nobody.
 const MAX_BYTES = 80 * 1024 * 1024;   // largest single response that is passed through
 const MAX_PLAYLIST = 2 * 1024 * 1024; // largest playlist that is rewritten
 const MAX_REDIRECTS = 4;
@@ -89,15 +89,18 @@ export default {
     const send = (body, status, extra = {}) => new Response(body, { status, headers: { ...sec, ...cors, ...extra } });
 
     if (req.method === 'OPTIONS') {
-      return ok ? send(null, 204, { 'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS', 'Access-Control-Allow-Headers': 'Range', 'Access-Control-Max-Age': '86400' }) : send('Forbidden or missing ?url=', 403);
+      return ok ? send(null, 204, { 'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS', 'Access-Control-Allow-Headers': 'Range', 'Access-Control-Max-Age': '86400' }) : send('JMB PROXY: request origin not allowed', 403);
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send('Method not allowed', 405, { Allow: 'GET, HEAD, OPTIONS' });
-    if (!ok || u.pathname !== '/') return send('Forbidden or missing ?url=', 403);
-    if (limited(req.headers.get('CF-Connecting-IP') || 'unknown')) return send('Too many requests', 429, { 'Retry-After': '30' });
-    if (u.searchParams.has('ping')) return send('jb-proxy-ok', 200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
+    if (u.pathname !== '/') return send('JMB PROXY: route not found', 404);
+    // Public status endpoints are intentionally readable in a browser without an Origin header.
+    if (u.searchParams.has('ping')) return send('JMB-PROXY-OK', 200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    if (!u.search && !req.headers.has('Origin') && !req.headers.has('Referer')) return send('JMB PROXY is online. Add ?url= followed by a supported media URL to make a proxy request.', 200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    if (!ok) return send('JMB PROXY: request origin not allowed', 403);
+    if (limited(req.headers.get('CF-Connecting-IP') || 'unknown')) return send('JMB PROXY: rate limit exceeded', 429, { 'Retry-After': '30' });
 
     const target = u.searchParams.get('url');
-    if (!target || target.length > 4096) return send('Missing ?url=', 400);
+    if (!target || target.length > 4096) return send('JMB PROXY: missing or invalid ?url=', 400);
     const headers = { 'User-Agent': 'Mozilla/5.0', 'Accept': '*/*' };
     const range = req.headers.get('Range'); if (range && /^bytes=\d*-\d*$/.test(range)) headers.Range = range;
 
