@@ -251,6 +251,50 @@ function combinePlaylists(mainText, categoryText, areaText, supplementalText) {
     areas: c.areas || [], langs: c.langs || []
   }));
 }
+function mergeExtraPlaylists(baseChannels, categoryText, areaText, supplementalText) {
+  const map = new Map(baseChannels.map(c => [c.url, { ...c, cats: [...(c.cats || [])], areas: [...(c.areas || [])], langs: [...(c.langs || [])] }]));
+  const names = new Map();
+  const nameKey = item => normaliseSearch(cleanChannelName(item.name));
+  const rememberName = item => {
+    const key = nameKey(item); if (!key) return;
+    const list = names.get(key) || []; list.push(item); names.set(key, list);
+  };
+  map.forEach(rememberName);
+  const addBase = (item, dedupeName = false) => {
+    const key = item.url;
+    if (map.has(key)) {
+      const current = map.get(key);
+      if (!current.logo && item.logo) current.logo = item.logo;
+      if (!current.tvg && item.tvg) current.tvg = item.tvg;
+      (item.cats || []).forEach(cat => { if (cat && !current.cats.includes(cat)) current.cats.push(cat); });
+      (item.areas || []).forEach(area => { if (area && !current.areas.includes(area)) current.areas.push(area); });
+      (item.langs || []).forEach(lang => { if (lang && !current.langs.includes(lang)) current.langs.push(lang); });
+      return;
+    }
+    if (dedupeName) {
+      const prior = names.get(nameKey(item)) || [];
+      if (prior.some(existing => !existing.areas.length || !item.areas.length || existing.areas.some(area => item.areas.includes(area)))) return;
+    }
+    const value = { ...item, cats: [...(item.cats || [])], areas: [...(item.areas || [])], langs: [...(item.langs || [])] };
+    map.set(key, value); rememberName(value);
+  };
+  if (categoryText) parseM3U(categoryText).forEach(item => {
+    const current = map.get(item.url);
+    if (!current) addBase(item);
+    else (item.cats || []).forEach(cat => { if (cat && cat !== 'Uncategorized' && !current.cats.includes(cat)) current.cats.push(cat); });
+  });
+  if (areaText) parseM3U(areaText).forEach(item => {
+    const current = map.get(item.url);
+    if (!current) map.set(item.url, { ...item, cats: ['Uncategorized'], areas: [...(item.cats || [])] });
+    else (item.cats || []).forEach(area => { if (area && area !== 'Uncategorized' && !current.areas.includes(area)) current.areas.push(area); });
+  });
+  if (supplementalText) parseM3U(supplementalText).filter(validSupplementalStream).forEach(item => addBase(item, true));
+  return [...map.values()].filter(validDirectoryChannel).map((c, id) => ({
+    ...c, name: cleanChannelName(c.name), id,
+    cats: c.cats.filter(x => x !== 'Uncategorized').length ? c.cats.filter(x => x !== 'Uncategorized') : ['Uncategorized'],
+    areas: c.areas || [], langs: c.langs || []
+  }));
+}
 async function fetchPlaylistText(source, required = false, allowProxy = true) {
   const direct = async () => {
     const response = await fetch(url(source), { cache: 'force-cache' });
@@ -274,36 +318,53 @@ async function load() {
   try {
     $('grid').innerHTML = SKEL.repeat(12);
     const langReq = fetchLangText();
-    const [mainText, categoryText, areaText, supplementalText] = await Promise.all([
-      fetchPlaylistText(PLAYLIST, true),
+    const mainText = await fetchPlaylistText(PLAYLIST, true);
+    const baseChannels = combinePlaylists(mainText, '', '', '');
+    channels = baseChannels;
+    directorySources = 'IPTV-org';
+    if (!channels.length) throw new Error('The public channel list returned no usable entries. Please retry when the playlist provider is online.');
+
+    const syncFilters = () => {
+      const cats = [...new Set(channels.flatMap(c => c.cats || []))].sort();
+      const areas = [...new Set(channels.flatMap(c => c.areas || []))].sort();
+      const catValue = $('cat').value, areaValue = $('area').value;
+      $('cat').innerHTML = '<option value="">All categories</option>' + cats.map(c => '<option>' + esc(c) + '</option>').join('');
+      $('area').innerHTML = '<option value="">All regions</option>' + areas.map(a => '<option>' + esc(a) + '</option>').join('');
+      if (cats.includes(catValue)) $('cat').value = catValue;
+      if (areas.includes(areaValue)) $('area').value = areaValue;
+      buildChips();
+    };
+
+    syncFilters();
+    const P = new URLSearchParams(location.search), deep = P.get('c');
+    if (P.get('q')) $('q').value = P.get('q');
+    $('status').classList.add('hidden');
+    applyFilter();
+    setTimeout(buildHome, 0);
+    if (deep) { const ch = channels.find(c => chId(c) === deep); if (ch) openWatch(ch); }
+
+    // Secondary catalogues load after the first channel cards are already visible.
+    const [categoryText, areaText, supplementalText] = await Promise.all([
       fetchPlaylistText(CATEGORY_PLAYLIST, false),
       fetchPlaylistText(AREA_PLAYLIST, false),
       fetchPlaylistText(FREE_TV_PLAYLIST, false, false)
     ]);
-    channels = combinePlaylists(mainText, categoryText, areaText, supplementalText);
+    channels = mergeExtraPlaylists(baseChannels, categoryText, areaText, supplementalText);
     directorySources = supplementalText ? 'IPTV-org + public broadcast feed' : 'IPTV-org';
-    if (!channels.length) throw new Error('The public channel lists returned no usable entries. Please retry when the playlist provider is online.');
-    const cats = [...new Set(channels.flatMap(c => c.cats))].sort();
-    const areas = [...new Set(channels.flatMap(c => c.areas || []))].sort();
-    $('cat').length = 1;
-    $('cat').insertAdjacentHTML('beforeend', cats.map(c => `<option>${esc(c)}</option>`).join(''));
-    $('area').length = 1;
-    $('area').insertAdjacentHTML('beforeend', areas.map(a => `<option>${esc(a)}</option>`).join(''));
-    buildChips();
-    const P = new URLSearchParams(location.search), deep = P.get('c');
+    syncFilters();
+    const selectedCat = P.get('cat') || '', selectedArea = P.get('area') || '';
+    if ([...$('cat').options].some(o => o.value === selectedCat)) $('cat').value = selectedCat;
+    if ([...$('area').options].some(o => o.value === selectedArea)) $('area').value = selectedArea;
     wantLang = P.get('lang') || '';
-    if (P.get('q')) $('q').value = P.get('q');
-    if (cats.includes(P.get('cat'))) $('cat').value = P.get('cat');
-    if (areas.includes(P.get('area'))) $('area').value = P.get('area');
-    $('status').classList.add('hidden');
-    applyFilter(); loadLangs(langReq); buildHome();
-    if (deep) { const ch = channels.find(c => chId(c) === deep); if (ch) openWatch(ch); }
+    applyFilter();
+    setTimeout(buildHome, 0);
+    await loadLangs(langReq);
+    applyFilter();
   } catch (e) {
     $('grid').innerHTML = '';
-    $('status').innerHTML = `Could not load public playlists (${esc(e.message)}).<br>Check your connection and reload JMB TV.`;
+    $('status').innerHTML = 'Could not load public playlists (' + esc(e.message) + ').<br>Check your connection and reload JMB TV.';
   }
 }
-
 async function fetchLangText() { // direct first, then proxy (if configured)
   const tries = [url(LANG_PLAYLIST), ...proxyList().map(worker => worker.wrap(LANG_PLAYLIST))];
   for (const t of tries) { try { const x = await fetch(t); if (x.ok) return await x.text(); } catch (e) {} }
