@@ -1,0 +1,24 @@
+.error-page{min-height:calc(100vh - 82px);display:grid;place-items:center;padding:clamp(32px,7vw,82px) 20px 64px}
+.error-card{width:min(860px,100%);position:relative;overflow:hidden;border:1px solid rgba(121,190,255,.2);border-radius:30px;padding:clamp(28px,6vw,64px);text-align:center;background:linear-gradient(145deg,rgba(13,28,52,.92),rgba(8,13,27,.9));box-shadow:0 30px 100px rgba(0,0,0,.35),0 0 80px rgba(34,119,255,.09);isolation:isolate}
+.error-card:before{content:"";position:absolute;inset:-55%;z-index:-1;background:conic-gradient(from 30deg,transparent,rgba(30,139,255,.14),transparent 28%,rgba(82,91,255,.10),transparent 62%);animation:errorHalo 18s linear infinite}
+.error-card:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 34%,rgba(34,135,255,.15),transparent 58%)}
+.error-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(106,180,255,.22);border-radius:999px;padding:8px 13px;color:#a9d9ff;font-size:11px;font-weight:800;letter-spacing:.17em}
+.error-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#57bdff;box-shadow:0 0 14px #2c9dff}
+.error-visual{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(190px,29vw,285px);margin:10px 0 0}
+.error-code{position:relative;z-index:2;margin:0;font:900 clamp(108px,25vw,220px)/.88 Manrope,system-ui,sans-serif;letter-spacing:-.085em;color:#e9f7ff;background:linear-gradient(180deg,#fff 2%,#9edfff 42%,#3998ff 78%,#1451d9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(81,179,255,.8)) drop-shadow(0 0 34px rgba(35,109,255,.65))}
+.error-fire{position:absolute;z-index:1;bottom:8px;left:50%;width:min(500px,88%);height:130px;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,1.1vw,12px);filter:drop-shadow(0 0 15px rgba(34,137,255,.75))}
+.error-fire i{display:block;width:clamp(11px,3vw,28px);height:var(--height);border-radius:80% 0 65% 65%;transform:rotate(45deg) scaleY(.82);transform-origin:50% 100%;background:linear-gradient(180deg,rgba(233,252,255,.95),#67d5ff 28%,#2786ff 68%,rgba(17,67,210,0));opacity:.78;animation:errorFlame 1.55s ease-in-out var(--delay) infinite alternate}
+.error-embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.error-embers i{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#8be1ff;box-shadow:0 0 12px 3px rgba(64,158,255,.75);animation:errorEmber var(--time) ease-in-out var(--delay) infinite}
+.error-title{margin:14px 0 10px;font:800 clamp(23px,4vw,34px)/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.04em;color:#f5faff}
+.error-copy{max-width:570px;margin:0 auto;color:#aabbd2;font-size:15px;line-height:1.8}
+.error-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.error-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border:1px solid rgba(113,185,255,.25);border-radius:14px;background:linear-gradient(135deg,#1677f5,#5849dc);color:#fff;font-weight:800;box-shadow:0 10px 28px rgba(25,105,245,.24);transition:transform .2s,box-shadow .2s,filter .2s}
+.error-btn.secondary{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.13);box-shadow:none;color:#d9e9ff}
+.error-btn:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 14px 34px rgba(28,122,255,.34)}
+.error-note{margin-top:28px;color:#758ba8;font-size:11px;letter-spacing:.04em}
+@keyframes errorHalo{to{transform:rotate(360deg)}}
+@keyframes errorFlame{0%{opacity:.45;transform:rotate(45deg) scaleY(.62) translateY(6px)}100%{opacity:.95;transform:rotate(45deg) scaleY(1.08) translateY(-5px)}}
+@keyframes errorEmber{0%,100%{opacity:0;transform:translate3d(0,12px,0) scale(.55)}35%{opacity:.9}70%{opacity:.45;transform:translate3d(8px,-38px,0) scale(1.1)}}
+@media(max-width:560px){.error-card{border-radius:23px;padding:28px 18px}.error-visual{min-height:190px}.error-fire{height:95px;bottom:2px}.error-actions{display:grid;grid-template-columns:1fr}.error-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.error-card:before,.error-fire i,.error-embers i{animation:none!important}.error-btn{transition:none}}
