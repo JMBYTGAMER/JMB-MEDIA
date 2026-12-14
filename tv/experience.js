@@ -1102,7 +1102,7 @@ function addRecent(c) {
   saveRecent(); renderRecent();
 }
 const rcard = (x, i) => `<article data-r="${i}" class="rc group relative shrink-0 w-40 sm:w-52 cursor-pointer" style="animation-delay:${Math.min(i, 8) * 40}ms">
-  <div class="thumb relative aspect-video rounded-xl t-card flex items-center justify-center overflow-hidden"><span class="text-2xl font-bold text-gray-600">${esc(x.name.trim().slice(0, 2).toUpperCase())}</span>${x.logo ? `<img src="${esc(x.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('ld')" onerror="this.remove()" class="absolute inset-0 w-full h-full object-contain p-3">` : ''}</div>
+  <div class="thumb relative aspect-video rounded-xl t-card flex items-center justify-center overflow-hidden"><span class="text-2xl font-bold text-gray-600">${esc(x.name.trim().slice(0, 2).toUpperCase())}</span>${x.logo ? `<img src="${esc(x.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img-fade data-img-remove class="absolute inset-0 w-full h-full object-contain p-3">` : ''}</div>
   <button data-del="${i}" class="del absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-red-600" title="Remove from recent">${ic('close', 14)}</button>
   <h3 class="mt-2 text-sm font-medium line2">${esc(x.name)}</h3></article>`;
 function renderRecent() {
@@ -1165,7 +1165,7 @@ function card(c, i = 0) {
   return `<article data-id="${c.id}" tabindex="0" role="group" aria-label="Channel: ${esc(c.name)}. Press Enter to watch." class="tv-channel-card cursor-pointer group" style="animation-delay:${Math.min(i, 24) * 30}ms">
     <div class="relative aspect-video rounded-xl t-card flex items-center justify-center overflow-hidden thumb">
       <span class="text-3xl font-bold text-gray-600">${ini}</span>
-      ${c.logo ? `<img src="${esc(c.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('ld')" onerror="this.remove()" class="absolute inset-0 w-full h-full object-contain p-4 t-card transition-transform duration-300 group-hover:scale-110">` : ''}
+      ${c.logo ? `<img src="${esc(c.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img-fade data-img-remove class="absolute inset-0 w-full h-full object-contain p-4 t-card transition-transform duration-300 group-hover:scale-110">` : ''}
       <button data-fav="${c.id}" class="heart fv absolute top-1.5 right-1.5 z-10 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-red-600 ${fav.has(c.url) ? 'saved' : ''}" title="Favorite">${ic('heart', 16)}</button>
       <span class="absolute bottom-1 right-1 z-10 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1"><i class="dot"></i>LISTED</span>
     </div>
