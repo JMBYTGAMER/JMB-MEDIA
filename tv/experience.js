@@ -44,6 +44,14 @@ const P = {
   info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
   check:'<path d="M20 6 9 17l-5-5"/>'
 };
+document.addEventListener('load', event => {
+  const image = event.target;
+  if (image instanceof HTMLImageElement && image.hasAttribute('data-img-fade')) image.classList.add('ld');
+}, true);
+document.addEventListener('error', event => {
+  const image = event.target;
+  if (image instanceof HTMLImageElement && image.hasAttribute('data-img-remove')) image.remove();
+}, true);
 const ic = (n, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 const setIcon = (el, n, s) => el.innerHTML = ic(n, s);
 function re(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); } // restart CSS animation
@@ -723,7 +731,7 @@ async function iaSearch(q, subject, page, mat = 'all', coll = MAIN, sort = 'down
   return (await r.json()).response;
 }
 const movCard = (m, i, pct) => `<article data-mid="${esc(m.id)}" data-title="${esc(m.title)}" data-file="${esc(m.file || '')}" data-m="${m.mature ? 1 : 0}" class="mv group cursor-pointer" style="animation-delay:${Math.min(i, 24) * 30}ms">
-  <div class="thumb relative aspect-video rounded-xl t-card overflow-hidden flex items-center justify-center"><span class="text-2xl font-bold text-gray-600">${esc((m.title || '').slice(0, 2).toUpperCase())}</span><img src="${IA}/services/img/${encodeURIComponent(m.id)}" alt="${esc(m.title || "Movie poster")}" width="320" height="180" loading="lazy" decoding="async" onload="this.classList.add('ld')" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover ${m.mature ? 'blur-md scale-110' : ''}">
+  <div class="thumb relative aspect-video rounded-xl t-card overflow-hidden flex items-center justify-center"><span class="text-2xl font-bold text-gray-600">${esc((m.title || '').slice(0, 2).toUpperCase())}</span><img src="${IA}/services/img/${encodeURIComponent(m.id)}" alt="${esc(m.title || "Movie poster")}" width="320" height="180" loading="lazy" decoding="async" data-img-fade data-img-remove class="absolute inset-0 w-full h-full object-cover ${m.mature ? 'blur-md scale-110' : ''}">
     ${m.mature ? '<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold">18+</span>' : ''}
     <button data-save="${esc(m.id)}" class="heart absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-red-600 ${isSaved(m.id) ? 'saved' : ''}" title="Save">${ic('heart', 16)}</button>
     ${pct ? `<div class="absolute bottom-0 left-0 h-1 bg-red-600" style="width:${pct}%"></div>` : ''}</div>
@@ -1020,7 +1028,7 @@ let radioTag = '', radioList = [], radioTok = 0, radioNow = -1;
 const ra = new Audio(); ra.preload = 'none';
 async function rbFetch(path) { for (const b of RB) { try { const x = await fetch(b + path); if (x.ok) return await x.json(); } catch (e) {} } throw new Error('directory unreachable'); }
 const radioCard = (x, i) => `<button data-r="${i}" class="mv text-left flex items-center gap-3 rounded-xl t-card p-3 hover:-translate-y-0.5 hover:shadow-lg transition ${radioNow === i ? 'ring-2' : ''}" style="animation-delay:${Math.min(i, 20) * 25}ms">
-  <span class="w-12 h-12 shrink-0 rounded-lg bg-red-600 text-white flex items-center justify-center font-bold overflow-hidden relative">${esc(((x.name || '?').trim()[0] || '?').toUpperCase())}${x.favicon && /^https:/i.test(x.favicon) ? `<img src="${esc(x.favicon)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover bg-white">` : ''}</span>
+  <span class="w-12 h-12 shrink-0 rounded-lg bg-red-600 text-white flex items-center justify-center font-bold overflow-hidden relative">${esc(((x.name || '?').trim()[0] || '?').toUpperCase())}${x.favicon && /^https:/i.test(x.favicon) ? `<img src="${esc(x.favicon)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img-remove class="absolute inset-0 w-full h-full object-cover bg-white">` : ''}</span>
   <span class="min-w-0"><span class="block font-medium truncate">${esc((x.name || 'Station').trim())}</span><span class="block text-xs t-muted truncate">${esc([x.countrycode, (x.tags || '').split(',').slice(0, 2).filter(Boolean).join(', '), x.bitrate ? x.bitrate + ' kbps' : ''].filter(Boolean).join(' · '))}</span></span></button>`;
 async function renderRadio() {
   const tok = ++radioTok, g = $('radioGrid'), st = $('radioStatus');
@@ -1154,7 +1162,7 @@ function card(c, i = 0) {
     </article>`;
   }
   const ini = esc(c.name.trim().slice(0, 2).toUpperCase());
-  return `<article data-id="${c.id}" tabindex="0" role="button" aria-label="Watch ${esc(c.name)}" class="tv-channel-card cursor-pointer group" style="animation-delay:${Math.min(i, 24) * 30}ms">
+  return `<article data-id="${c.id}" tabindex="0" role="group" aria-label="Channel: ${esc(c.name)}. Press Enter to watch." class="tv-channel-card cursor-pointer group" style="animation-delay:${Math.min(i, 24) * 30}ms">
     <div class="relative aspect-video rounded-xl t-card flex items-center justify-center overflow-hidden thumb">
       <span class="text-3xl font-bold text-gray-600">${ini}</span>
       ${c.logo ? `<img src="${esc(c.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('ld')" onerror="this.remove()" class="absolute inset-0 w-full h-full object-contain p-4 t-card transition-transform duration-300 group-hover:scale-110">` : ''}
